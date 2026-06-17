@@ -1,0 +1,312 @@
+<!doctype html><html><head></head><body><!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>AI知財成熟度診断</title>
+
+	<style>
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+			background: #f4f7fb;
+			margin: 0;
+			padding: 20px;
+			color: #333;
+		}
+
+		.container {
+			max-width: 800px;
+			margin: auto;
+			background: #fff;
+			padding: 30px;
+			border-radius: 16px;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+		}
+
+		h1 {
+			color: #0057B8;
+			margin-top: 0;
+		}
+
+		.question {
+			margin-bottom: 30px;
+		}
+
+		.question h3 {
+			margin-bottom: 10px;
+		}
+
+		label {
+			display: block;
+			padding: 8px 0;
+			cursor: pointer;
+		}
+
+		button {
+			background: #0057B8;
+			color: white;
+			border: none;
+			padding: 14px 24px;
+			border-radius: 8px;
+			font-size: 16px;
+			cursor: pointer;
+		}
+
+		button:hover {
+			opacity: .9;
+		}
+
+		#result {
+			display: none;
+			margin-top: 30px;
+			padding: 25px;
+			border-radius: 12px;
+			background: #eef5ff;
+		}
+
+		.score {
+			font-size: 48px;
+			font-weight: bold;
+			color: #0057B8;
+		}
+
+		.level {
+			font-size: 24px;
+			margin-bottom: 20px;
+		}
+
+		.bar {
+			background: #ddd;
+			height: 20px;
+			border-radius: 20px;
+			overflow: hidden;
+			margin-bottom: 15px;
+		}
+
+		.fill {
+			height: 100%;
+			width: 0%;
+			background: #0057B8;
+		}
+
+		.type {
+			font-size: 22px;
+			margin: 20px 0;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="container">
+
+		<h1>AI時代の知財・ブランド管理診断</h1>
+
+		<p>
+			5つの質問に答えるだけで、
+			貴社の「AI知財成熟度」を診断します。
+		</p>
+
+		<form id="quiz">
+
+			<div class="question">
+				<h3>Q1. AI利用ルールはありますか？</h3>
+
+				<label><input type="radio" name="q1" value="20"> 全社ルールあり</label>
+				<label><input type="radio" name="q1" value="15"> 部門単位であり</label>
+				<label><input type="radio" name="q1" value="8"> 口頭ルールのみ</label>
+				<label><input type="radio" name="q1" value="0"> なし</label>
+			</div>
+
+			<div class="question">
+				<h3>Q2. 商標管理はどのように行っていますか？</h3>
+
+				<label><input type="radio" name="q2" value="20"> 専用システム</label>
+				<label><input type="radio" name="q2" value="12"> Excel管理</label>
+				<label><input type="radio" name="q2" value="5"> 担当者管理</label>
+				<label><input type="radio" name="q2" value="0"> 把握できていない</label>
+			</div>
+
+			<div class="question">
+				<h3>Q3. ドメイン管理状況は？</h3>
+
+				<label><input type="radio" name="q3" value="20"> 一元管理</label>
+				<label><input type="radio" name="q3" value="12"> 部門管理</label>
+				<label><input type="radio" name="q3" value="5"> 複数管理</label>
+				<label><input type="radio" name="q3" value="0"> 不明</label>
+			</div>
+
+			<div class="question">
+				<h3>Q4. ブランド資産管理は？</h3>
+
+				<label><input type="radio" name="q4" value="20"> 全社統合管理</label>
+				<label><input type="radio" name="q4" value="12"> 部門ごと管理</label>
+				<label><input type="radio" name="q4" value="5"> 属人管理</label>
+				<label><input type="radio" name="q4" value="0"> 未整備</label>
+			</div>
+
+			<div class="question">
+				<h3>Q5. AI活用レベルは？</h3>
+
+				<label><input type="radio" name="q5" value="20"> 全社活用</label>
+				<label><input type="radio" name="q5" value="15"> 一部活用</label>
+				<label><input type="radio" name="q5" value="8"> 試験利用</label>
+				<label><input type="radio" name="q5" value="0"> 未導入</label>
+			</div>
+
+			<button type="button" onclick="diagnose()">
+診断する
+</button>
+
+		</form>
+
+		<div id="result">
+
+			<h2>診断結果</h2>
+
+			<div class="score" id="score"></div>
+
+			<div class="level" id="level"></div>
+
+			<div class="bar">
+				<div class="fill" id="fill"></div>
+			</div>
+
+			<div class="type" id="type"></div>
+
+			<p id="comment"></p>
+
+			<h3>推奨アクション</h3>
+
+			<ul id="actions"></ul>
+
+		</div>
+
+	</div>
+
+	<script>
+		function diagnose(){
+
+let total = 0;
+
+for(let i=1;i<=5;i++){
+
+const checked =
+document.querySelector(
+`input[name=q${i}]:checked`
+);
+
+if(!checked){
+alert("すべて回答してください");
+return;
+}
+
+total += Number(checked.value);
+}
+
+let level;
+let type;
+let comment;
+let actions;
+
+if(total >= 85){
+
+level = "LEVEL5";
+type = "AIガバナンス先進企業";
+
+comment =
+"AI活用と知財管理の両立が進んでいます。";
+
+actions = [
+"ブランドポートフォリオ高度化",
+"グローバルドメイン統制",
+"AI活用拡大"
+];
+
+}
+else if(total >= 70){
+
+level = "LEVEL4";
+type = "管理最適化型";
+
+comment =
+"基盤は整っています。さらに可視化を進めましょう。";
+
+actions = [
+"ブランド資産の統合管理",
+"運用標準化",
+"管理コスト削減"
+];
+
+}
+else if(total >= 50){
+
+level = "LEVEL3";
+type = "発展途上型";
+
+comment =
+"ルール整備は進んでいますが改善余地があります。";
+
+actions = [
+"商標管理の一元化",
+"ドメイン管理の見直し",
+"AI利用ルール整備"
+];
+
+}
+else{
+
+level = "LEVEL1〜2";
+type = "AI先行リスク型";
+
+comment =
+"AI活用に対し知財管理が追いついていない可能性があります。";
+
+actions = [
+"管理状況の棚卸し",
+"商標管理体制の構築",
+"ブランドガバナンス強化"
+];
+
+}
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("score").textContent =
+total + " 点";
+
+document.getElementById("level").textContent =
+level;
+
+document.getElementById("type").textContent =
+type;
+
+document.getElementById("comment").textContent =
+comment;
+
+document.getElementById("fill").style.width =
+total + "%";
+
+const ul =
+document.getElementById("actions");
+
+ul.innerHTML="";
+
+actions.forEach(item=>{
+const li=document.createElement("li");
+li.textContent=item;
+ul.appendChild(li);
+});
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+	</script>
+
+</body>
+
+</html></body><html>
